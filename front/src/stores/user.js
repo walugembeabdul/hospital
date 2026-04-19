@@ -4,10 +4,11 @@ import {toast} from "vue3-toastify";
 const UseUserStore=defineStore("myUser",{
     state:()=>({
         users:[],
-        authUser:JSON.parse(localStorage.getItem(" authUser"))|| null,
+        authUser:JSON.parse(localStorage.getItem("authUser"))|| null,
         user:null,
         token:localStorage.getItem("token") || null,
-        query:null
+        query:null,
+        initialized:false
     }),
     getters:{
 is_logged_in:(state)=>!!state.token,
@@ -54,8 +55,10 @@ async RegisterNewUser(form){
     }
     catch (error){
         if (error){
-            console.error(error.response.data)
-            throw error.response.data
+            const message=error.response.data.error || error.response.data.reason || error.response.data.message || "An error occurred"
+            console.error(message)
+            toast.error(message)
+            throw message
         }else{
             console.error(error.response.message)
             throw error
@@ -88,8 +91,8 @@ async SignInUser(form){
         //logout
         async SignOutUser(){
     try{
-        this.authUser=""
-        this.token=""
+        this.authUser=null
+        this.token=null
         localStorage.removeItem("token")
         localStorage.removeItem("authUser")
         toast.success("you have successfully logged out")
@@ -134,7 +137,12 @@ async SignInUser(form){
             } catch (error) {
                  
             }
-        }
+        },
+        async init() {
+  this.token = localStorage.getItem("token")
+  this.authUser = JSON.parse(localStorage.getItem("authUser"))
+  this.initialized = true
+}
     }
 });
 export default UseUserStore

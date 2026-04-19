@@ -15,6 +15,7 @@
             <th class="px-4 py-2 text-left text-sm font-medium text-gray-700">Status</th>
             <th class="px-4 py-2 text-left text-sm font-medium text-gray-700">Creator</th>
             <th class="px-4 py-2 text-left text-sm font-medium text-gray-700">Department</th>
+            <th class="px-4 py-2 text-left text-sm font-medium text-gray-700">Actions</th>
           </tr>
         </thead>
         <tbody>
@@ -31,10 +32,20 @@
             <td class="px-4 py-2 text-sm text-gray-700">{{ patient.status }}</td>
             <td class="px-4 py-2 text-sm text-gray-700">{{ patient.creator }}</td>
             <td class="px-4 py-2 text-sm text-gray-700">{{ patient.department }}</td>
+            <td class="px-4 py-2 text-sm text-gray-700">
+              <RouterLink to="/add/patient_visit">
+              <button class="bg-blue-500 text-white py-1 px-3 rounded-lg hover:bg-blue-600 transition">
+                Add Visit
+              </button>
+            </RouterLink>
+            </td>
           </tr>
           
         </tbody>
       </table>
+      <div>
+       
+      </div>
     </div>
     <div v-else>
 <p class="px-4 py-2 text-center text-gray-500">

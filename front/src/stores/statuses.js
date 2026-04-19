@@ -5,7 +5,8 @@ import axiosClient from "./axios";
 const USeStatusStore=defineStore("myStatus",{
     state:()=>({
         UserStatuses:[],
-        patientStatuses:[]
+        patientStatuses:[],
+        productStatuses:[]
 
     }),
     actions:{
@@ -35,7 +36,14 @@ const USeStatusStore=defineStore("myStatus",{
                 toast.error(message)
                 throw message
             }
-        }
+        },
+         //get product statuses
+   async GetProductStatuses(){
+    const resp=await axiosClient.get("/product/statuses")
+    this.productStatuses=resp.data.statuses
+    return resp.data.statuses
+    },
+
     }
 })
 export default USeStatusStore

@@ -69,21 +69,9 @@ function logoutUser() {
 }
 //redirect
 const homeRoutes=computed(()=>{
+  
   if(!myUser.is_logged_in)return "/"
-  switch(myUser.hasAnyRole){
-    case "admin":
-      return {name:'admin'}
-      case "super_admin":
-        return {name:'super_admin'}
-        case "coach":
-          return {name:"Coach"}
-          case "player":
-            return {name:"player"}
-            case "fan":
-              return {name:"fan"}
-        default :
-        return {name:"home"}
-  }
+ if (myUser.role)return {name:"dashboard"}
 })
 </script>
 

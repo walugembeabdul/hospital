@@ -62,10 +62,7 @@ const form = ref({
 })
 const loggedInUser=computed(()=>{
   if(!myUser.authUser.role_name)return {name:"home"}
-const role=myUser.authUser.role_name
-if (role==="super_admin")return {name:"super_admin"}
-if (role==="admin")return{name:"admin"}
-return {name:"home"}
+return {name:"dashboard"}
 })
 const submitLogin = async () => {
   loading.value = true

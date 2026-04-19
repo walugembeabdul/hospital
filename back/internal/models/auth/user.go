@@ -46,7 +46,6 @@ type PatientVisit struct {
 	Date      time.Time
 	PatientID uint
 	Patient   Patient `gorm:"foreignKey:PatientID"`
-	UserID    uint
 	CreatedBy uint
 	Creator   User `gorm:"foreignKey:CreatedBy"`
 }

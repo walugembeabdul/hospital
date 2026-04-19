@@ -91,20 +91,21 @@ const menuItems = [
      children: [
        { title: 'Register Patient', to: '/add/patient', icon: 'pi pi-plus' },
        { title: 'All Patients', to: '/index/patients', icon: 'pi pi-eye' },
+       { title: 'Create Visit', to: '/add/patient_visit', icon: 'pi pi-eye' },
      ]
    },
-//   {
-//     roles: ['admin','customer'],
-//     title: 'Products',
-//     size: 'md',
-//     color: 'primary',
-//     icon: 'pi pi-box',
-//     children: [
-//       { title: 'Add Products', to: '/add_product', icon: 'pi pi-plus', hidden: myuser?.is_customer },
-//       { title: 'View Products', to: '/all_products', icon: 'pi pi-eye' },
-//       {title:'StockOuts',to:'/out_of_stock', hidden:myuser?.is_customer}
-//     ]
-//   },
+   {
+     roles: ['super_admin','admin'],
+     title: 'Products',
+     size: 'md',
+     color: 'primary',
+     icon: 'pi pi-box',
+     children: [
+       { title: 'Add Products', to: '/add/product', icon: 'pi pi-plus' },
+       { title: 'View Products', to: '/show/products', icon: 'pi pi-eye' },
+       {title:'Add Product Category',to:'/add/category'}
+     ]
+   },
 //   {
 //     roles:['admin','pharmacist','inventory','cashier','customer'],
 //     title:'Orders',

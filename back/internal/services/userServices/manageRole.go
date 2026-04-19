@@ -7,6 +7,7 @@ import (
 	"github.com/walugembeabdulkareem/hospital/internal/dto/authdto"
 	"github.com/walugembeabdulkareem/hospital/internal/models/auth"
 	"github.com/walugembeabdulkareem/hospital/internal/repository/user"
+	"github.com/walugembeabdulkareem/hospital/internal/utilits/helpers/check"
 )
 
 type RoleSInterface interface {
@@ -36,7 +37,10 @@ func (s *RoleService) CreateNewRole(userID uint, input authdto.CreateRoleDto) er
 		return fmt.Errorf("you can't perform this action")
 	}
 	//confirm role being submitted
-
+	//check if the role to be added exists
+	if !check.IsAmongTheRoles(tittles.RoleNameTitles(input.Name)) {
+		return fmt.Errorf("wrong role input")
+	}
 	//map dto to model
 	response := auth.Role{
 		Name:      input.Name,

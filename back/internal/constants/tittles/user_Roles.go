@@ -11,4 +11,5 @@ var (
 	CashierRole    RoleNameTitles = "cashier"
 	DoctorRole     RoleNameTitles = "doctor"
 	UserRole       RoleNameTitles = "user"
+	LabRole        RoleNameTitles = "lab_technologist"
 )

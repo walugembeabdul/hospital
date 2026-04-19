@@ -16,8 +16,8 @@ const UseRoleStore=defineStore("myRoles",{
                 toast.success("role created successfully")
                 return resp.data
             } catch (error) {
-                const message=error.response.data || error.response.message
-                                toast.error(message)
+                const message=error.response.data.error || error.response.message || error.response.data.Reason                   
+                             toast.error(message)
                                 throw message
             }
         },
